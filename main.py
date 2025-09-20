@@ -199,7 +199,8 @@ async def chat(interaction: discord.Interaction, message: str):
                 # Gửi phần đầu tiên bằng followup
                 await interaction.followup.send(chunks[0])
 
-                # Gửi các phần còn lại vào kênh
+                # Gửi các phần còn lại vào kênhwebserver.keep_alive(client)
+client.run(BOT_TOKEN)
                 for chunk in chunks[1:]:
                     await interaction.followup.send(chunk)
 
@@ -275,7 +276,8 @@ async def image(interaction: discord.Interaction, prompt: str):
 
 
 
-webserver.keep_alive()
+webserver.keep_alive(client)
 client.run(BOT_TOKEN)
+
 
 
